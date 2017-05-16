@@ -1,4 +1,4 @@
-###前言
+###前言###
 
 前段时间使用了JSPatch热跟新框架的APP都收到了Apple的警告信，开发者们在JSPatch的github项目主页上的[Apple警告邮件 issue](https://github.com/bang590/JSPatch/issues/746)中展开了热烈的讨论。开发者bang590建议先不要使用JSPatch，现在时间已经过去了个把个月，在[JSPatch跟新平台跟新公告](https://jspatch.com/Docs/new2017)中说他们已经提出了解决方案，使用JSPatch不会被Apple拒绝。易信项目也接入过JSPatch，修复了好几个线上Bug，但在使用过程也碰到了几个JSPatch的不足之处，遂萌生了自己实现一个热跟新框架的想法。
 
