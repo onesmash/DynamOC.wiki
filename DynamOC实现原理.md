@@ -132,35 +132,6 @@ DynamOC可以并发执行，原生支持64位整型数据，也不存在JSPatch�
 	
 ###项目集成###
 
-DynamOC只提供了一个热跟新机制，补丁的发布使用邮箱的发布系统NESky，整个系统名字为NEPatch，使用pod就能集成
+        pod 'DynamOC'
 
-	source 'ssh://git@g.hz.netease.com:22222/ntes-onepiece-ios/CocoaPodsSpecs.git'
-	pod 'NEPatch'
 	
-在AppDelegate做些配置：
-
-	[NEPatch setupRSAPublicKey:WWNEPatchKey];
-    [NEPatch setupDeviceID:[WWDeviceManager sharedManager].deviceID];
-    [NEPatch setupChannel:[WWAppConfigManager sharedManager].channel];
-    [NEPatch setupLogHandler:^(NEPatchLogLevel level, const char* fullpath, int line, const char* prefix, NSString* content) {
-        NSUInteger length = strlen(fullpath);
-        NSString* fullPath = [[NSString alloc] initWithBytesNoCopy:(void*)fullpath length:length encoding:NSUTF8StringEncoding freeWhenDone:NO];
-        NSString* fileName = [fullPath lastPathComponent];
-        switch (level) {
-            case NEPatchLogLevelError:
-                DDLogError(@"%zd [%s] %@ [%@:%d]", level, prefix, content, fileName, line);
-                break;
-            case NEPatchLogLevelInfo:
-                DDLogInfo(@"%zd [%s] %@ [%@:%d]", level, prefix, content, fileName, line);
-                break;
-            case NEPatchLogLevelDebug:
-                DDLogDebug(@"%zd [%s] %@ [%@:%d]", level, prefix, content, fileName, line);
-                break;
-            case NEPatchLogLevelWarn:
-                DDLogWarn(@"%zd [%s] %@ [%@:%d]", level, prefix, content, fileName, line);
-                break;
-            default:
-                break;
-        }
-    }];
-    [NEPatch run];
