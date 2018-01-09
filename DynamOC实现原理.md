@@ -1,6 +1,6 @@
-###用法简介###
+### 用法简介
 
-####基础用法####
+#### 基础用法
 
 Objc的方法调用方式换成了类C++方式的方法调用，比如：
 
@@ -12,9 +12,9 @@ Objc的方法调用方式换成了类C++方式的方法调用，比如：
 		
 因为":"在lua中是一个关键字，所以Objc方法命中的":"都替换成"_"。"."为属性访问，":"为面向对象的方法调用。
 
-####常用方法####
+#### 常用方法
 
-#####动态创建class#####
+##### 动态创建class
 
 	runtime.createClass(runtime.UIView, "DynamView",
 	 {_iVar = "@"}, 
@@ -22,7 +22,7 @@ Objc的方法调用方式换成了类C++方式的方法调用，比如：
 		 
 第一个参数是父类，第二个参数是创建的类名，第三个参数是实例成员变量的定义，第四个参数是property的定义
 
-#####替换及增加类方法#####
+##### 替换及增加类方法
 		
 	runtime.addMethod(
 		runtime.DynamView, 
@@ -36,9 +36,9 @@ Objc的方法调用方式换成了类C++方式的方法调用，比如：
 	
 最后一个参数为method signature，如果是替换方法可以不传
 
-###原理介绍###
+### 原理介绍
 
-####基础原理####
+#### 基础原理
 
 使用Objc的runtime，我们可以使用类名及方法名得到相应的类及方法。以下面这行代码为例：
 
@@ -52,7 +52,7 @@ runtime.UIView内部调用objc\_getClass来得带该类。而所有的方法调�
 	
 这里面还有一些细节比较麻烦，比如在64位系统下使用objc\_msgSend就可以了，而在32位系统下根据方法返回值的不同需要调用objc\_msgSend\_stret
 	
-####方法替换####
+#### 方法替换
 
 方法替换的实现需要绕点弯子，在这之前我们先要了解objc\_msgSend内部的流程，这里用最简单的代码来实现objc_msgSend函数：
 
@@ -77,13 +77,13 @@ runtime.UIView内部调用objc\_getClass来得带该类。而所有的方法调�
 2. 使用自定义forward_invocation函数替换forwardInvocation:的IMP
 3. 在forward_invocation中调用lua代码，并将返回值返回
 
-###与JSPatch比较###
+### 与JSPatch比较
 
-####JSPatch优点####
+#### JSPatch优点
 
 js比lua的普及程度更高
 
-####JSPatch的缺点####
+#### JSPatch的缺点
 
 1. 无法并发执行
 2. 对于block的支持有限制，JPBlock参数不支持struct / union
@@ -111,27 +111,27 @@ JSPatch无法并发执行，是由于JavaScriptCore的限制造成的，在JSPat
 
 也就是说JSVirtualMachine中的锁限制了并发。那JSPatch是否能像文档里说的那样创建多个JSVirtualMachine实例来达到并发执行呢？文档里也说了JSVirtualMachine之间是不能传递JSValue的，这就导致GCD中的global queue aync dispatch是无法实现的 
 
-####DynamOC####
+#### DynamOC
 
 DynamOC可以并发执行，原生支持64位整型数据，也不存在JSPatch的诸多限制，想比JSPatch现在一个缺点是无法在模拟器上运行，这个主要是LuaJIT在模拟器上的编译还有点问题，还在研究解决
 
-###不可描述的事情###
+### 不可描述的事情
 
-####动态加载framework####
+#### 动态加载framework
 
 	runtime.loadFramework("Accounts", false)
 	local store = runtime.ACAccountStore:alloc():init()
 	local accounts = store:allAccountTypes()
 	
-####调用任意系统API####
+#### 调用任意系统API
 
 	runtime.ffi.cdef[[
 		unsigned int sleep(unsigned int);
 	]]
 	runtime.ffi.C.sleep(10)
 	
-###项目集成###
+### 项目集成
 
-        pod 'DynamOC'
+      pod 'DynamOC'
 
 	
